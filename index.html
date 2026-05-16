@@ -534,7 +534,7 @@ function switchTab(tab,btn){
         <div class="menu-item-desc">${item.desc}</div>
         <div class="menu-item-footer">
           <span class="menu-item-price">€${item.price.toFixed(2)}</span>
-          <button class="add-btn" onclick="addToCart(${JSON.stringify(item.name)},${item.price})">+</button>
+          <button class="add-btn" onclick='addToCart(${JSON.stringify(item.name)},${item.price})'>+</button>
         </div>
       </div>
     </div>`).join('');
@@ -613,8 +613,13 @@ function showToast(msg){
   tt=setTimeout(()=>document.getElementById('toast').classList.remove('show'),2800);
 }
 
-new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');}),{threshold:0.1})
-  .observe(...[...document.querySelectorAll('.reveal')].map(el=>{new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.1}).observe(el);return el;}));
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 </body>
 </html>
