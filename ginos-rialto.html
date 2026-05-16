@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gino's Rialto — Fresh, Hot & Delicious</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --orange: #F4602A; --orange-dark: #c94a1c; --orange-light: #ff8a5e;
+    --cream: #FDF6ED; --dark: #1A1209; --charcoal: #2D2015;
+    --brown: #6B4423; --gray: #A08060; --light-gray: #F0EAE0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 70px; background: rgba(26,18,9,0.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(244,96,42,0.2); }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 900; color: var(--orange); text-decoration: none; }
+  .nav-logo span { color: white; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+  .nav-links a { color: rgba(255,255,255,0.72); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta { background: var(--orange) !important; color: white !important; padding: 0.45rem 1.15rem; border-radius: 100px; font-weight: 600 !important; }
+  .nav-cta:hover { background: var(--orange-dark) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: white; display: block; }
+
+  /* HERO */
+  #hero { min-height: 100vh; background: var(--dark); display: flex; align-items: center; position: relative; overflow: hidden; padding: 120px 5% 80px; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(244,96,42,0.18) 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 20% 80%, rgba(244,96,42,0.08) 0%, transparent 50%); }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(244,96,42,0.15); border: 1px solid rgba(244,96,42,0.4); color: var(--orange-light); padding: 0.35rem 1rem; border-radius: 100px; font-size: 0.78rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1.5rem; width: fit-content; animation: fadeUp 0.6s ease both; }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.4rem); font-weight: 900; line-height: 1.06; color: white; margin-bottom: 1.5rem; animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-title em { color: var(--orange); font-style: italic; }
+  .hero-sub { color: rgba(255,255,255,0.6); font-size: 1rem; line-height: 1.75; margin-bottom: 2.5rem; max-width: 460px; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary { background: var(--orange); color: white; padding: 0.85rem 2rem; border-radius: 100px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; transition: transform 0.2s, background 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; font-family: inherit; }
+  .btn-primary:hover { background: var(--orange-dark); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: white; padding: 0.85rem 2rem; border-radius: 100px; font-weight: 600; font-size: 0.95rem; text-decoration: none; border: 1.5px solid rgba(255,255,255,0.3); cursor: pointer; transition: border-color 0.2s, transform 0.2s; display: inline-flex; align-items: center; gap: 0.5rem; }
+  .btn-outline:hover { border-color: white; transform: translateY(-2px); }
+  .hero-visual { animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .food-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; overflow: hidden; transition: transform 0.3s; position: relative; }
+  .food-card:hover { transform: scale(1.03); }
+  .food-card:first-child { grid-column: span 2; height: 200px; }
+  .food-card:not(:first-child) { height: 130px; }
+  .food-card-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 4rem; background: linear-gradient(135deg, rgba(244,96,42,0.2), rgba(107,68,35,0.25)); }
+  .food-card-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.85)); padding: 1.5rem 1rem 0.75rem; color: white; font-weight: 600; font-size: 0.82rem; }
+  .hero-stats { display: flex; gap: 1rem; margin-top: 1rem; }
+  .stat { text-align: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 0.9rem 1rem; flex: 1; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--orange); }
+  .stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.45); margin-top: 0.2rem; }
+
+  /* ABOUT */
+  #about { padding: 100px 5%; background: var(--cream); }
+  .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .section-tag { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+  .section-tag::before { content: ''; width: 22px; height: 2px; background: var(--orange); }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3.5vw, 2.9rem); font-weight: 900; line-height: 1.1; color: var(--dark); margin-bottom: 1.4rem; }
+  .section-title em { color: var(--orange); font-style: italic; }
+  .section-body { color: var(--brown); font-size: 0.97rem; line-height: 1.8; margin-bottom: 1.2rem; }
+  .pillars { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.8rem; }
+  .pillar { display: flex; align-items: flex-start; gap: 1rem; background: white; border-radius: 16px; padding: 1.1rem 1.4rem; border: 1px solid var(--light-gray); transition: box-shadow 0.2s; }
+  .pillar:hover { box-shadow: 0 4px 20px rgba(244,96,42,0.12); }
+  .pillar-icon { font-size: 1.4rem; width: 42px; height: 42px; background: rgba(244,96,42,0.1); border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pillar h4 { font-weight: 600; font-size: 0.92rem; color: var(--dark); margin-bottom: 0.2rem; }
+  .pillar p { font-size: 0.82rem; color: var(--gray); line-height: 1.5; }
+  .about-img-main { width: 100%; border-radius: 24px; height: 460px; display: flex; align-items: center; justify-content: center; font-size: 8rem; background: linear-gradient(135deg, #3d1f08, #6B4423); position: relative; }
+  .about-badge { position: absolute; bottom: -20px; right: -20px; background: var(--orange); color: white; border-radius: 20px; padding: 1.4rem; text-align: center; min-width: 130px; box-shadow: 0 8px 32px rgba(244,96,42,0.4); }
+  .about-badge-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; display: block; }
+  .about-badge-text { font-size: 0.75rem; opacity: 0.9; }
+
+  /* MENU */
+  #menu { padding: 100px 5%; background: var(--dark); }
+  .menu-header { text-align: center; margin-bottom: 3rem; }
+  .menu-tabs { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+  .tab { padding: 0.55rem 1.4rem; border-radius: 100px; font-weight: 600; font-size: 0.82rem; cursor: pointer; transition: all 0.2s; border: none; background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.6); font-family: inherit; }
+  .tab.active { background: var(--orange); color: white; }
+  .tab:hover:not(.active) { background: rgba(255,255,255,0.15); color: white; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.4rem; max-width: 1200px; margin: 0 auto; }
+  .menu-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+  .menu-item:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); border-color: rgba(244,96,42,0.3); }
+  .menu-item-emoji { height: 155px; display: flex; align-items: center; justify-content: center; font-size: 4.5rem; background: linear-gradient(135deg, rgba(244,96,42,0.15), rgba(107,68,35,0.2)); position: relative; }
+  .popular-badge { position: absolute; top: 12px; right: 12px; background: var(--orange); color: white; font-size: 0.62rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 100px; }
+  .menu-item-body { padding: 1.2rem; }
+  .menu-item-name { font-weight: 700; font-size: 0.97rem; color: white; margin-bottom: 0.35rem; }
+  .menu-item-desc { font-size: 0.8rem; color: rgba(255,255,255,0.48); line-height: 1.5; margin-bottom: 0.95rem; }
+  .menu-item-footer { display: flex; align-items: center; justify-content: space-between; }
+  .menu-item-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--orange); }
+  .add-btn { background: var(--orange); color: white; border: none; border-radius: 50%; width: 34px; height: 34px; font-size: 1.2rem; cursor: pointer; transition: background 0.2s, transform 0.2s; display: flex; align-items: center; justify-content: center; font-family: inherit; }
+  .add-btn:hover { background: var(--orange-dark); transform: scale(1.1); }
+  .allergen-note { text-align: center; margin-top: 2.5rem; }
+  .allergen-link { color: rgba(255,255,255,0.45); font-size: 0.82rem; text-decoration: underline; cursor: pointer; background: none; border: none; font-family: inherit; transition: color 0.2s; }
+  .allergen-link:hover { color: var(--orange-light); }
+
+  /* ORDER */
+  #order { padding: 100px 5%; background: var(--cream); }
+  .order-header { text-align: center; margin-bottom: 3.5rem; }
+  .order-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 3.5rem; align-items: start; }
+  .order-form-wrap { background: white; border-radius: 24px; padding: 2.5rem; box-shadow: 0 4px 40px rgba(0,0,0,0.08); }
+  .form-title { font-family: 'Playfair Display', serif; font-size: 1.55rem; font-weight: 700; color: var(--dark); margin-bottom: 0.4rem; }
+  .form-sub { font-size: 0.82rem; color: var(--gray); margin-bottom: 1.8rem; }
+  .form-group { margin-bottom: 1.15rem; }
+  .form-group label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--charcoal); margin-bottom: 0.45rem; letter-spacing: 0.3px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.8rem 1rem; border: 1.5px solid var(--light-gray); border-radius: 12px; font-family: inherit; font-size: 0.88rem; color: var(--dark); background: var(--cream); transition: border-color 0.2s, box-shadow 0.2s; outline: none; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(244,96,42,0.1); }
+  .form-group textarea { resize: vertical; min-height: 75px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .order-type-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 1.4rem; }
+  .order-type-btn { padding: 0.85rem; border-radius: 12px; border: 2px solid var(--light-gray); background: white; cursor: pointer; text-align: center; transition: all 0.2s; }
+  .order-type-btn.selected { border-color: var(--orange); background: rgba(244,96,42,0.06); }
+  .order-type-btn .icon { font-size: 1.4rem; display: block; margin-bottom: 0.25rem; }
+  .order-type-btn .label { font-size: 0.8rem; font-weight: 600; color: var(--dark); }
+  .submit-btn { width: 100%; padding: 1rem; background: var(--orange); color: white; border: none; border-radius: 14px; font-family: inherit; font-size: 0.97rem; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.2s; margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem; }
+  .submit-btn:hover { background: var(--orange-dark); transform: translateY(-1px); }
+  .cart-summary { background: var(--dark); border-radius: 24px; padding: 2.5rem; color: white; position: sticky; top: 88px; }
+  .cart-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; margin-bottom: 1.4rem; display: flex; align-items: center; justify-content: space-between; }
+  .cart-badge { background: var(--orange); color: white; font-size: 0.72rem; font-weight: 700; width: 23px; height: 23px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .cart-empty { text-align: center; padding: 2rem; color: rgba(255,255,255,0.38); font-size: 0.87rem; }
+  .cart-empty-icon { font-size: 2.2rem; margin-bottom: 0.65rem; display: block; }
+  .cart-items { display: flex; flex-direction: column; gap: 0.7rem; }
+  .cart-item { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 0.95rem; background: rgba(255,255,255,0.06); border-radius: 12px; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: 0.87rem; font-weight: 600; }
+  .cart-item-price { font-size: 0.77rem; color: rgba(255,255,255,0.48); }
+  .cart-item-controls { display: flex; align-items: center; gap: 0.45rem; }
+  .qty-btn { background: rgba(255,255,255,0.1); border: none; color: white; width: 27px; height: 27px; border-radius: 8px; cursor: pointer; font-size: 1rem; transition: background 0.2s; display: flex; align-items: center; justify-content: center; font-family: inherit; }
+  .qty-btn:hover { background: var(--orange); }
+  .qty-num { font-weight: 700; min-width: 18px; text-align: center; font-size: 0.9rem; }
+  .cart-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 1.2rem 0; }
+  .cart-total { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 1rem; }
+  .cart-total-price { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--orange); }
+  .cart-checkout-btn { width: 100%; margin-top: 1.2rem; padding: 0.88rem; border-radius: 12px; background: var(--orange); color: white; border: none; font-family: inherit; font-size: 0.93rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+  .cart-checkout-btn:hover { background: var(--orange-dark); }
+
+  /* HOURS */
+  .hours-strip { background: var(--orange); padding: 2.5rem 5%; }
+  .hours-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: center; color: white; }
+  .hours-card-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+  .hours-card h3 { font-weight: 700; font-size: 0.97rem; margin-bottom: 0.3rem; }
+  .hours-card p { font-size: 0.8rem; opacity: 0.87; line-height: 1.6; }
+
+  /* CONTACT */
+  #contact { padding: 100px 5%; background: var(--dark); }
+  .contact-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-cards { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .contact-card { display: flex; align-items: flex-start; gap: 1rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 1.2rem 1.4rem; }
+  .contact-card-icon { font-size: 1.4rem; width: 44px; height: 44px; background: rgba(244,96,42,0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .contact-card h4 { color: white; font-weight: 600; font-size: 0.88rem; margin-bottom: 0.3rem; }
+  .contact-card p { color: rgba(255,255,255,0.55); font-size: 0.83rem; line-height: 1.6; }
+  .contact-card a { color: rgba(255,255,255,0.55); font-size: 0.83rem; text-decoration: none; transition: color 0.2s; }
+  .contact-card a:hover { color: var(--orange-light); }
+  .contact-form-wrap { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 2.2rem; }
+  .contact-form-wrap .form-group input,
+  .contact-form-wrap .form-group textarea,
+  .contact-form-wrap .form-group select { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.12); color: white; }
+  .contact-form-wrap .form-group input::placeholder,
+  .contact-form-wrap .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .contact-form-wrap .form-group label { color: rgba(255,255,255,0.7); }
+  .contact-form-wrap .form-title { color: white; }
+  .contact-form-wrap .form-sub { color: rgba(255,255,255,0.4); }
+
+  /* MODALS */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 500; align-items: center; justify-content: center; padding: 1rem; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--cream); border-radius: 24px; padding: 2.5rem; max-width: 560px; width: 100%; position: relative; max-height: 80vh; overflow-y: auto; }
+  .modal-close { position: absolute; top: 1.2rem; right: 1.2rem; background: var(--light-gray); border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+  .modal-close:hover { background: var(--orange); color: white; }
+  .modal h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--dark); margin-bottom: 0.5rem; }
+  .modal p { color: var(--gray); font-size: 0.85rem; line-height: 1.7; margin-bottom: 1.2rem; }
+  .allergen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .allergen-item { background: white; border-radius: 12px; padding: 0.85rem 1rem; border: 1px solid var(--light-gray); display: flex; align-items: center; gap: 0.65rem; font-size: 0.83rem; font-weight: 500; color: var(--dark); }
+  .success-modal { background: white; border-radius: 24px; padding: 2.5rem; max-width: 420px; width: 100%; text-align: center; }
+  .success-icon { font-size: 3.5rem; margin-bottom: 1rem; display: block; }
+  .success-modal h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--dark); margin-bottom: 0.75rem; }
+  .success-modal p { color: var(--gray); font-size: 0.88rem; line-height: 1.7; margin-bottom: 1.5rem; }
+
+  /* FOOTER */
+  footer { background: #0f0a04; padding: 4rem 5% 2rem; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .footer-brand h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--orange); font-weight: 900; margin-bottom: 0.7rem; }
+  .footer-brand p { color: rgba(255,255,255,0.42); font-size: 0.85rem; line-height: 1.75; max-width: 280px; }
+  .footer-col h4 { color: white; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.5px; margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+  .footer-col a { color: rgba(255,255,255,0.42); text-decoration: none; font-size: 0.83rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--orange); }
+  .footer-col button { color: rgba(255,255,255,0.42); font-size: 0.83rem; transition: color 0.2s; cursor: pointer; background: none; border: none; font-family: inherit; padding: 0; }
+  .footer-col button:hover { color: var(--orange); }
+  .footer-bottom { padding-top: 2rem; display: flex; align-items: center; justify-content: space-between; color: rgba(255,255,255,0.25); font-size: 0.78rem; flex-wrap: wrap; gap: 0.5rem; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--dark); color: white; padding: 0.8rem 1.5rem; border-radius: 100px; font-weight: 600; font-size: 0.87rem; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 8px 32px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); z-index: 999; transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); white-space: nowrap; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .hero-grid, .about-inner, .order-inner, .contact-inner { grid-template-columns: 1fr; }
+    .hero-visual, .about-img-wrap { display: none; }
+    .cart-summary { position: static; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hours-inner { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: fixed; top: 70px; left: 0; right: 0; background: rgba(26,18,9,0.98); padding: 1.5rem 5%; border-top: 1px solid rgba(255,255,255,0.1); z-index: 199; gap: 1rem; }
+    .hamburger { display: flex; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .allergen-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 420px) { .menu-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Gino's <span>Rialto</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about" onclick="closeMenu()">About</a></li>
+    <li><a href="#menu" onclick="closeMenu()">Menu</a></li>
+    <li><a href="#order" onclick="closeMenu()">Order</a></li>
+    <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    <li><a href="#order" class="nav-cta" onclick="closeMenu()">Order Now →</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">📍 430 South Circular Road · Dublin 8</div>
+      <h1 class="hero-title">Fresh, Hot &<br><em>Irresistibly</em><br>Good Food</h1>
+      <p class="hero-sub">From hand-stretched artisan pizza to juicy kebabs and golden fish & chips — Gino's Rialto brings real flavour to your door. Made fresh, every single day.</p>
+      <div class="hero-btns">
+        <a href="#order" class="btn-primary">🛒 Order Now</a>
+        <a href="#menu" class="btn-outline">View Menu →</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-grid">
+        <div class="food-card">
+          <div class="food-card-inner">🍕</div>
+          <div class="food-card-label">Artisan Hand-Stretched Pizza</div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-inner">🌯</div>
+          <div class="food-card-label">Kebabs</div>
+        </div>
+        <div class="food-card">
+          <div class="food-card-inner">🍟</div>
+          <div class="food-card-label">Fresh Chips</div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Fresh Dough Daily</div></div>
+        <div class="stat"><div class="stat-num">30<span style="font-size:0.85rem">min</span></div><div class="stat-label">Avg. Delivery</div></div>
+        <div class="stat"><div class="stat-num">★4.8</div><div class="stat-label">Customer Rating</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">A <em>Tradition</em> of Taste in Dublin 8</h2>
+      <p class="section-body">Located at 430 South Circular Road, Gino's Rialto is your local destination for premium takeaway. We're not just about quick food — we're about <strong>great food</strong>. Our passionate team believes every great meal starts with the freshest ingredients and a lot of hard work behind the scenes.</p>
+      <p class="section-body">Whether you're craving an Italian-style pizza, a hearty kebab, or the classic comfort of Fish & Chips, we put the same care into every single order that leaves our kitchen.</p>
+      <div class="pillars">
+        <div class="pillar"><div class="pillar-icon">🥔</div><div><h4>Real, Fresh Chips — Every Day</h4><p>We peel, cut, and cook our chips fresh daily. No frozen fries. Ever. Just that perfect golden crunch from a proper chipper.</p></div></div>
+        <div class="pillar"><div class="pillar-icon">🍕</div><div><h4>Artisan Pizza Dough from Scratch</h4><p>Hand-stretched daily in our kitchen, topped with our secret family-recipe authentic Italian tomato sauce.</p></div></div>
+        <div class="pillar"><div class="pillar-icon">⭐</div><div><h4>Premium Ingredients Only</h4><p>From perfectly battered fish to fresh chicken in our baguette meals — we source the best so every bite is packed with flavour.</p></div></div>
+      </div>
+    </div>
+    <div class="reveal" style="position:relative;">
+      <div class="about-img-main">🍽️
+        <div class="about-badge"><span class="about-badge-num">Dublin<br>8</span><span class="about-badge-text">Proudly Local</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <div class="section-tag" style="color:var(--orange-light);justify-content:center;">Our Menu</div>
+    <h2 class="section-title" style="color:white;">Something for <em>Everyone</em></h2>
+  </div>
+  <div class="menu-tabs">
+    <button class="tab active" onclick="switchTab('pizzas',this)">🍕 Pizzas</button>
+    <button class="tab" onclick="switchTab('kebabs',this)">🌯 Kebabs</button>
+    <button class="tab" onclick="switchTab('burgers',this)">🍔 Burgers</button>
+    <button class="tab" onclick="switchTab('fish',this)">🐟 Fish & Chips</button>
+    <button class="tab" onclick="switchTab('shakes',this)">🥤 Milkshakes</button>
+    <button class="tab" onclick="switchTab('sides',this)">🍟 Sides</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <div class="allergen-note">
+    <button class="allergen-link" onclick="openModal('allergenModal')">⚠️ View allergen information</button>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section id="order">
+  <div class="order-header">
+    <div class="section-tag" style="justify-content:center;">Place Your Order</div>
+    <h2 class="section-title">Order <em>Online</em> — Fast & Easy</h2>
+    <p style="color:var(--gray);max-width:480px;margin:0.75rem auto 0;font-size:0.93rem;">Choose delivery or collection, fill in your details, and we'll take care of the rest.</p>
+  </div>
+  <div class="order-inner">
+    <div class="order-form-wrap">
+      <h3 class="form-title">Your Details</h3>
+      <p class="form-sub">We'll use this to prepare and send your order.</p>
+      <label style="font-size:0.78rem;font-weight:600;color:var(--charcoal);display:block;margin-bottom:0.6rem;letter-spacing:0.3px;">Order Type</label>
+      <div class="order-type-btns">
+        <div class="order-type-btn selected" id="deliveryBtn" onclick="selectOrderType('delivery')"><span class="icon">🛵</span><span class="label">Delivery</span></div>
+        <div class="order-type-btn" id="collectionBtn" onclick="selectOrderType('collection')"><span class="icon">🏃</span><span class="label">Collection</span></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="John" id="firstName"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Murphy" id="lastName"></div>
+      </div>
+      <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+353 87 000 0000" id="phone"></div>
+      <div class="form-group" id="addressGroup"><label>Delivery Address</label><input type="text" placeholder="Street, Postcode, Dublin..." id="address"></div>
+      <div class="form-group"><label>Special Instructions <span style="font-weight:400;opacity:0.6">(optional)</span></label><textarea placeholder="Allergies, extra sauce, no onions..." id="notes"></textarea></div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <select id="payment"><option>💳 Card on Delivery</option><option>💵 Cash on Delivery</option></select>
+      </div>
+      <button class="submit-btn" onclick="placeOrder()">🛒 Place Order — <span id="orderTotal">€0.00</span></button>
+    </div>
+    <div class="cart-summary">
+      <div class="cart-title">Your Order <span class="cart-badge" id="cartCount">0</span></div>
+      <div id="cartContent"><div class="cart-empty"><span class="cart-empty-icon">🛒</span>Your cart is empty.<br>Add items from the menu above!</div></div>
+      <div id="cartFooter" style="display:none;">
+        <hr class="cart-divider">
+        <div class="cart-total"><span>Total</span><span class="cart-total-price" id="cartTotal">€0.00</span></div>
+        <button class="cart-checkout-btn" onclick="placeOrder()">Confirm Order →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<div class="hours-strip">
+  <div class="hours-inner">
+    <div class="hours-card"><div class="hours-card-icon">🕐</div><h3>Monday – Wednesday</h3><p>12:00 pm – 12:00 am</p><h3>Thursday – Saturday</h3><p>12:00 pm – 1:00 am</p><h3>Sunday</h3><p>3:00 pm – 12:30 am</p></div>
+    <div class="hours-card"><div class="hours-card-icon">🚚</div><h3>Delivery</h3><p>Up to 5 km · Min. order €10</p></div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-tag" style="color:var(--orange-light);">Get in Touch</div>
+      <h2 class="section-title" style="color:white;">We'd Love to <em>Hear</em> from You</h2>
+      <p style="color:rgba(255,255,255,0.55);font-size:0.97rem;line-height:1.8;margin-bottom:1.2rem;">Have a question, feedback, or want to make a large group order? Drop us a message or call — we're always happy to help.</p>
+      <div class="contact-cards">
+        <div class="contact-card"><div class="contact-card-icon">📍</div><div><h4>Location</h4><p>430 South Circular Road<br>Rialto, Dublin 8, Ireland</p></div></div>
+        <div class="contact-card"><div class="contact-card-icon">📞</div><div><h4>Phone</h4><a href="tel:+35310000000">(01) 4534595</a><p style="margin-top:0.2rem;">During opening hours only</p></div></div>
+        <div class="contact-card"><div class="contact-card-icon">✉️</div><div><h4>Email</h4><a href="mailto:hello@ginosrialto.ie">hello@ginosrialto.ie</a><p style="margin-top:0.2rem;">We reply within 24 hours</p></div></div>
+        <div class="contact-card"><div class="contact-card-icon">📱</div><div><h4>Social Media</h4><p>Instagram<br>@ginostakeawayd8</p></div></div>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal">
+      <h3 class="form-title">Send a Message</h3>
+      <p class="form-sub">We'll get back to you as soon as possible.</p>
+      <div class="form-row">
+        <div class="form-group"><label>Name</label><input type="text" placeholder="Your name" id="contactName"></div>
+        <div class="form-group"><label>Email</label><input type="email" placeholder="you@email.com" id="contactEmail"></div>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="contactSubject"><option>General Enquiry</option><option>Large / Group Order</option><option>Feedback</option><option>Allergy Information</option><option>Other</option></select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea placeholder="Write your message here..." id="contactMessage" style="min-height:120px;"></textarea></div>
+      <button class="submit-btn" onclick="sendMessage()" style="margin-top:0;">✉️ Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2>Gino's Rialto</h2>
+        <p>Fresh, authentic flavours and classic comfort food in the heart of the Rialto community. Proudly serving Dublin 8.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Order Online</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Info</h4>
+        <ul>
+          <li><button onclick="openModal('allergenModal')">Allergen Info</button></li>
+          <li><a href="#contact">Send Feedback</a></li>
+          <li><a href="#contact">Large Orders</a></li>
+          <li><a href="#order">Delivery Info</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Gino's Rialto · 430 South Circular Road, Dublin 8</span>
+      <span>Made with ❤️ in Dublin</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ALLERGEN MODAL -->
+<div class="modal-overlay" id="allergenModal" onclick="bgClose(event,'allergenModal')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('allergenModal')">✕</button>
+    <h2>⚠️ Allergen Information</h2>
+    <p>Our kitchen handles a wide range of ingredients. Please inform us of any allergies when ordering. The following allergens may be present in our food:</p>
+    <div class="allergen-grid">
+      <div class="allergen-item">🌾 Gluten / Wheat</div>
+      <div class="allergen-item">🥛 Dairy / Milk</div>
+      <div class="allergen-item">🥚 Eggs</div>
+      <div class="allergen-item">🐟 Fish</div>
+      <div class="allergen-item">🦐 Crustaceans</div>
+      <div class="allergen-item">🥜 Peanuts</div>
+      <div class="allergen-item">🌰 Tree Nuts</div>
+      <div class="allergen-item">🫘 Soya</div>
+      <div class="allergen-item">🌿 Celery</div>
+      <div class="allergen-item">🌻 Sesame Seeds</div>
+      <div class="allergen-item">🍷 Sulphites</div>
+      <div class="allergen-item">🧅 Mustard</div>
+    </div>
+    <p style="margin-top:1.2rem;font-size:0.8rem;">For detailed allergen info on specific dishes, please call us or use the Contact form. We cannot guarantee a completely allergen-free environment.</p>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS -->
+<div class="modal-overlay" id="successModal" onclick="bgClose(event,'successModal')">
+  <div class="success-modal">
+    <span class="success-icon">🎉</span>
+    <h2>Order Placed!</h2>
+    <p>Thanks! We've received your order and will call you shortly to confirm. Your food will be with you hot and fresh!</p>
+    <button class="submit-btn" onclick="closeModal('successModal')" style="justify-content:center;">Great, thanks!</button>
+  </div>
+</div>
+
+<!-- CONTACT SUCCESS -->
+<div class="modal-overlay" id="contactSuccessModal" onclick="bgClose(event,'contactSuccessModal')">
+  <div class="success-modal">
+    <span class="success-icon">✉️</span>
+    <h2>Message Sent!</h2>
+    <p>Thanks for getting in touch! We'll get back to you within 24 hours.</p>
+    <button class="submit-btn" onclick="closeModal('contactSuccessModal')" style="justify-content:center;">Perfect!</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="toast-dot"></span><span id="toastMsg"></span></div>
+
+<script>
+const menuData = {
+  pizzas:[
+    {name:"Margherita",desc:"San Marzano tomato, fresh mozzarella, basil, extra virgin olive oil",price:10.99,emoji:"🍕",popular:true},
+    {name:"Pepperoni Feast",desc:"Tomato base, double pepperoni, mozzarella, oregano",price:12.99,emoji:"🍕",popular:false},
+    {name:"BBQ Chicken",desc:"BBQ sauce, grilled chicken, red onion, mozzarella, coriander",price:13.99,emoji:"🍕",popular:true},
+    {name:"Veggie Supreme",desc:"Tomato base, peppers, mushrooms, olives, courgette, mozzarella",price:11.99,emoji:"🍕",popular:false},
+    {name:"Meat Feast",desc:"Pepperoni, spicy beef, chicken, smoked bacon, mozzarella",price:14.99,emoji:"🍕",popular:false},
+    {name:"Four Cheese",desc:"Mozzarella, gorgonzola, parmesan, ricotta, fresh herbs",price:13.49,emoji:"🍕",popular:false},
+  ],
+  kebabs:[
+    {name:"Chicken Doner Kebab",desc:"Seasoned chicken, garlic sauce, salad, fresh pita bread",price:11.50,emoji:"🌯",popular:true},
+    {name:"Mixed Grill Wrap",desc:"Chicken & beef mix, spicy sauce, onion, tomato, lettuce",price:12.50,emoji:"🌯",popular:false},
+    {name:"Spicy Beef Kebab",desc:"Marinated beef strips, jalapeños, sriracha mayo, fresh herbs",price:12.50,emoji:"🌯",popular:false},
+    {name:"Veggie Falafel Wrap",desc:"Crispy falafel, hummus, tabbouleh, tahini, fresh pita",price:10.50,emoji:"🌯",popular:false},
+    {name:"Halloumi Kebab",desc:"Grilled halloumi, roasted peppers, tzatziki, mixed leaves",price:11.00,emoji:"🌯",popular:false},
+  ],
+  burgers:[
+    {name:"Rib Steak Burger",desc:"Prime rib steak patty, aged cheddar, caramelised onion, gourmet bun",price:13.99,emoji:"🍔",popular:true},
+    {name:"Classic Smash Burger",desc:"Double smash patty, American cheese, pickles, burger sauce",price:12.50,emoji:"🍔",popular:false},
+    {name:"Crispy Chicken Burger",desc:"Buttermilk fried chicken, coleslaw, jalapeños, chipotle mayo",price:12.00,emoji:"🍔",popular:false},
+    {name:"Gino's Special",desc:"Beef patty, streaky bacon, egg, brie, caramelised onion chutney",price:14.50,emoji:"🍔",popular:true},
+  ],
+  fish:[
+    {name:"Fish & Chips",desc:"Beer-battered cod fillet, golden fresh chips, mushy peas, tartar sauce",price:12.50,emoji:"🐟",popular:true},
+    {name:"2 Piece Fish",desc:"Two golden battered cod pieces with chips and choice of sauce",price:14.99,emoji:"🐟",popular:false},
+    {name:"Battered Sausage & Chips",desc:"Classic battered sausage, golden fresh chips, curry sauce",price:9.50,emoji:"🌭",popular:false},
+    {name:"Chicken Fillet Baguette",desc:"Crispy chicken fillet, lettuce, tomato, garlic mayo, toasted baguette",price:10.99,emoji:"🥖",popular:false},
+  ],
+  shakes:[
+    {name:"Classic Vanilla",desc:"Creamy vanilla ice cream, fresh milk, whipped cream, sprinkles",price:5.50,emoji:"🥤",popular:false},
+    {name:"Oreo Crush",desc:"Blended Oreos, vanilla ice cream, milk, cookie crumble",price:6.00,emoji:"🥤",popular:true},
+    {name:"Strawberry Dream",desc:"Fresh strawberries, strawberry ice cream, milk, whipped cream",price:5.75,emoji:"🍓",popular:false},
+    {name:"Chocolate Overload",desc:"Double chocolate ice cream, Nutella swirl, brownie bits",price:6.25,emoji:"🍫",popular:true},
+    {name:"Banana Caramel",desc:"Fresh banana, caramel sauce, vanilla ice cream, toffee drizzle",price:5.75,emoji:"🍌",popular:false},
+  ],
+  sides:[
+    {name:"Fresh Cut Chips",desc:"Hand-cut and peeled daily, crispy golden fries with sea salt",price:3.50,emoji:"🍟",popular:true},
+    {name:"Onion Rings",desc:"Beer-battered onion rings with sweet chilli dipping sauce",price:4.50,emoji:"🧅",popular:false},
+    {name:"Garlic Bread",desc:"Stone-baked garlic bread with herb butter and mozzarella",price:4.00,emoji:"🥖",popular:false},
+    {name:"Coleslaw",desc:"Homemade creamy coleslaw",price:2.00,emoji:"🥗",popular:false},
+    {name:"Chicken Wings (6)",desc:"Crispy wings — BBQ, buffalo, or honey garlic sauce",price:8.50,emoji:"🍗",popular:false},
+  ],
+};
+
+let cart=[], orderType='delivery';
+
+function switchTab(tab,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('menuGrid').innerHTML=menuData[tab].map((item,i)=>`
+    <div class="menu-item" style="animation:fadeUp 0.4s ${i*0.05}s ease both;">
+      <div class="menu-item-emoji">${item.emoji}${item.popular?'<span class="popular-badge">⭐ Popular</span>':''}</div>
+      <div class="menu-item-body">
+        <div class="menu-item-name">${item.name}</div>
+        <div class="menu-item-desc">${item.desc}</div>
+        <div class="menu-item-footer">
+          <span class="menu-item-price">€${item.price.toFixed(2)}</span>
+          <button class="add-btn" onclick="addToCart(${JSON.stringify(item.name)},${item.price})">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+switchTab('pizzas',document.querySelector('.tab'));
+
+function addToCart(name,price){
+  const ex=cart.find(i=>i.name===name);
+  ex?ex.qty++:cart.push({name,price,qty:1});
+  renderCart(); showToast(name+' added! 🎉');
+}
+function changeQty(idx,delta){
+  cart[idx].qty+=delta;
+  if(cart[idx].qty<=0)cart.splice(idx,1);
+  renderCart();
+}
+function renderCart(){
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const count=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  document.getElementById('cartTotal').textContent='€'+total.toFixed(2);
+  document.getElementById('orderTotal').textContent='€'+total.toFixed(2);
+  const c=document.getElementById('cartContent'),f=document.getElementById('cartFooter');
+  if(!cart.length){
+    c.innerHTML='<div class="cart-empty"><span class="cart-empty-icon">🛒</span>Your cart is empty.<br>Add items from the menu above!</div>';
+    f.style.display='none';
+  } else {
+    c.innerHTML='<div class="cart-items">'+cart.map((item,idx)=>`
+      <div class="cart-item">
+        <div class="cart-item-info"><div class="cart-item-name">${item.name}</div><div class="cart-item-price">€${(item.price*item.qty).toFixed(2)}</div></div>
+        <div class="cart-item-controls">
+          <button class="qty-btn" onclick="changeQty(${idx},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${idx},1)">+</button>
+        </div>
+      </div>`).join('')+'</div>';
+    f.style.display='block';
+  }
+}
+
+function selectOrderType(type){
+  orderType=type;
+  document.getElementById('deliveryBtn').classList.toggle('selected',type==='delivery');
+  document.getElementById('collectionBtn').classList.toggle('selected',type==='collection');
+  document.getElementById('addressGroup').style.display=type==='delivery'?'block':'none';
+}
+
+function placeOrder(){
+  if(!cart.length){showToast('Add items to your cart first!');return;}
+  if(!document.getElementById('firstName').value.trim()){showToast('Please enter your name');return;}
+  if(!document.getElementById('phone').value.trim()){showToast('Please enter your phone number');return;}
+  if(orderType==='delivery'&&!document.getElementById('address').value.trim()){showToast('Please enter your delivery address');return;}
+  openModal('successModal');
+  cart=[];renderCart();
+  ['firstName','lastName','phone','address','notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+}
+
+function sendMessage(){
+  if(!document.getElementById('contactName').value.trim()||!document.getElementById('contactEmail').value.trim()||!document.getElementById('contactMessage').value.trim()){showToast('Please fill in all fields');return;}
+  openModal('contactSuccessModal');
+  ['contactName','contactEmail','contactMessage'].forEach(id=>document.getElementById(id).value='');
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function bgClose(e,id){if(e.target===document.getElementById(id))closeModal(id);}
+
+function toggleMenu(){document.getElementById('navLinks').classList.toggle('open');}
+function closeMenu(){document.getElementById('navLinks').classList.remove('open');}
+
+let tt;
+function showToast(msg){
+  clearTimeout(tt);
+  document.getElementById('toastMsg').textContent=msg;
+  document.getElementById('toast').classList.add('show');
+  tt=setTimeout(()=>document.getElementById('toast').classList.remove('show'),2800);
+}
+
+new IntersectionObserver(e=>e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');}),{threshold:0.1})
+  .observe(...[...document.querySelectorAll('.reveal')].map(el=>{new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.1}).observe(el);return el;}));
+</script>
+</body>
+</html>
